@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Reemplace [PENDIENTE: dominio] por el dominio real o github.io antes de indexar en buscadores -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://[PENDIENTE: dominio]/index.html</loc>
+  </url>
+  <url>
+    <loc>https://[PENDIENTE: dominio]/catalogo.html</loc>
+  </url>
+  <url>
+    <loc>https://[PENDIENTE: dominio]/nosotros.html</loc>
+  </url>
+  <url>
+    <loc>https://[PENDIENTE: dominio]/contacto.html</loc>
+  </url>
+  <url>
+    <loc>https://[PENDIENTE: dominio]/politica-datos.html</loc>
+  </url>
+</urlset>

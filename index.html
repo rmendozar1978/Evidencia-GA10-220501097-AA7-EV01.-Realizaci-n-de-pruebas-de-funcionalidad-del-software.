@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Librería Luz | Libros y papelería en línea</title>
+  <meta name="description" content="Sitio web de demostración de Librería Luz: catálogo ficticio de libros y papelería, carrito local y canales de contacto.">
+  <meta property="og:title" content="Librería Luz | Libros y papelería">
+  <meta property="og:description" content="Catálogo estático de demostración académica para pruebas funcionales y despliegue web.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="demo-banner" role="note">
+    Sitio de demostración académica: los títulos, autores, precios en COP y datos de contacto son ficticios.
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">
+        <img src="assets/img/logo-libreria-luz.svg" alt="Librería Luz, inicio">
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-cart" id="cart-open-btn" aria-controls="cart-drawer">
+          Carrito <span class="cart-badge" data-cart-count>0</span>
+        </button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+          Menú
+        </button>
+      </div>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="politica-datos.html">Tratamiento de datos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container">
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div>
+        <h1 id="hero-titulo">Lecturas seleccionadas y papelería para estudiar, crear y compartir</h1>
+        <p>
+          Bienvenido a <strong>Librería Luz</strong>. Este aplicativo web estático ha sido construido como producto de prueba para validar despliegue en hosting tradicional y GitHub Pages, resolución de dominio y pruebas funcionales.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="catalogo.html">Explorar catálogo</a>
+          <a class="btn btn-secondary" href="contacto.html">Consultar por contacto</a>
+        </div>
+      </div>
+      <div>
+        <img src="assets/img/hero-lectura.svg" alt="Ilustración de libros apilados, libro abierto y lámpara de lectura">
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="destacados-titulo">
+      <div class="section-header">
+        <h2 id="destacados-titulo">Productos destacados de demostración</h2>
+        <a href="catalogo.html">Ver los 14 productos del catálogo</a>
+      </div>
+      <div class="grid-cards" id="featured-products" aria-live="polite">
+        <p>Cargando productos destacados...</p>
+      </div>
+    </section>
+
+    <section class="section-block prose-card" aria-labelledby="info-sitio-titulo">
+      <h2 id="info-sitio-titulo">Características técnicas del sitio de prueba</h2>
+      <ul>
+        <li>Arquitectura estática en HTML5, CSS3 y JavaScript sin dependencias externas ni compilación.</li>
+        <li>Catálogo administrado en <code>data/productos.json</code> con búsqueda, filtros y detalle por parámetro <code>?id=</code>.</li>
+        <li>Carrito persistente en <code>localStorage</code> con respaldo en memoria si el almacenamiento del navegador está bloqueado.</li>
+      </ul>
+    </section>
+  </main>
+
+  <a class="whatsapp-float" href="https://wa.me/PENDIENTE-NUMERO-WHATSAPP" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp (configurar número pendiente)">
+    WhatsApp
+  </a>
+
+  <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="cart-header">
+      <h2 id="cart-title">Carrito de compras</h2>
+      <button type="button" class="btn btn-secondary btn-small" id="cart-close-btn">Cerrar</button>
+    </div>
+    <div class="cart-body">
+      <p class="alert alert-info" id="cart-storage-warning" hidden>
+        El almacenamiento local (localStorage) no está disponible; el carrito funcionará únicamente durante esta sesión.
+      </p>
+      <p id="cart-empty">Su carrito está vacío. Agregue libros o artículos desde el catálogo.</p>
+      <ul class="cart-items" id="cart-items"></ul>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total estimado:</span>
+        <span id="cart-total">$0</span>
+      </div>
+      <button type="button" class="btn btn-secondary" id="cart-clear-btn">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>Librería Luz</h2>
+        <p>Ciudad: [PENDIENTE: ciudad]<br>Dominio: [PENDIENTE: dominio]<br>WhatsApp: [PENDIENTE: número de WhatsApp]</p>
+      </div>
+      <div>
+        <h2>Navegación</h2>
+        <ul class="footer-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Información legal y pruebas</h2>
+        <ul class="footer-links">
+          <li><a href="politica-datos.html">Política de tratamiento de datos</a></li>
+          <li><a href="404.html">Vista de error 404</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-note">
+      Proyecto formativo SENA — Evidencia GA10-220501097-AA7-EV01. Datos de catálogo ficticios para demostración.
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

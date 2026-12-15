@@ -1,0 +1,18 @@
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores e IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Archivos temporales y respaldos
+*.log
+*.tmp
+*.bak
+
+# Empaquetados generados localmente
+*.zip

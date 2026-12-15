@@ -1,0 +1,22 @@
+# Configuración para servidores Apache (cPanel / hosting tradicional)
+# NOTA 1: GitHub Pages IGNORA este archivo .htaccess.
+# NOTA 2: NO descomente las reglas de redirección HTTPS hasta confirmar que el certificado SSL/TLS
+# esté emitido e instalado correctamente en el hosting; de lo contrario, el sitio fallará al cargar.
+
+# Página de error 404 personalizada en Apache
+ErrorDocument 404 /404.html
+
+# ==============================================================================
+# Redirección HTTP -> HTTPS y www -> sin www (ACTIVAR SOLO CON SSL INSTALADO)
+# ==============================================================================
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#
+#   # Redirigir www a dominio sin www (reemplazar [PENDIENTE: dominio] por su dominio real)
+#   RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+#   RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+#
+#   # Redirigir HTTP a HTTPS
+#   RewriteCond %{HTTPS} !=on
+#   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>

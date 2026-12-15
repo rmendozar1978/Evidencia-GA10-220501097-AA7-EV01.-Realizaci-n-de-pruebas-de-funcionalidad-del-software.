@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo | Librería Luz</title>
+  <meta name="description" content="Explore el catálogo ficticio de libros y papelería de Librería Luz con búsqueda por texto y filtro por categoría.">
+  <meta property="og:title" content="Catálogo | Librería Luz">
+  <meta property="og:description" content="Catálogo interactivo de demostración con filtro por categoría y búsqueda en tiempo real.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="demo-banner" role="note">
+    Catálogo de demostración: todos los títulos, autores, marcas y precios en COP son ficticios.
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">
+        <img src="assets/img/logo-libreria-luz.svg" alt="Librería Luz, inicio">
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-cart" id="cart-open-btn" aria-controls="cart-drawer">
+          Carrito <span class="cart-badge" data-cart-count>0</span>
+        </button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+          Menú
+        </button>
+      </div>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html" aria-current="page">Catálogo</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="politica-datos.html">Tratamiento de datos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container">
+    <h1 class="page-title">Catálogo de libros y papelería</h1>
+    <p class="card-meta">Busque por título, autor, código o filtre por categoría.</p>
+
+    <section class="filters-bar" aria-label="Filtros del catálogo">
+      <div class="field-group">
+        <label for="busqueda">Buscar producto</label>
+        <input type="search" id="busqueda" name="busqueda" placeholder="Ejemplo: redes, ficción, cuaderno, LL-005">
+      </div>
+
+      <div class="field-group">
+        <span id="label-categorias"><strong>Categoría</strong></span>
+        <div class="category-chips" role="group" aria-labelledby="label-categorias">
+          <button type="button" class="chip-btn is-active" data-category="Todos" aria-pressed="true">Todos</button>
+          <button type="button" class="chip-btn" data-category="Ficción" aria-pressed="false">Ficción</button>
+          <button type="button" class="chip-btn" data-category="Técnico y Estudio" aria-pressed="false">Técnico y Estudio</button>
+          <button type="button" class="chip-btn" data-category="Infantil" aria-pressed="false">Infantil</button>
+          <button type="button" class="chip-btn" data-category="Papelería" aria-pressed="false">Papelería</button>
+        </div>
+      </div>
+
+      <p id="catalog-status" class="card-meta" aria-live="polite">Cargando productos...</p>
+    </section>
+
+    <section aria-label="Listado de productos">
+      <div class="grid-cards" id="catalog-grid"></div>
+    </section>
+  </main>
+
+  <a class="whatsapp-float" href="https://wa.me/PENDIENTE-NUMERO-WHATSAPP" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp (configurar número pendiente)">
+    WhatsApp
+  </a>
+
+  <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="cart-header">
+      <h2 id="cart-title">Carrito de compras</h2>
+      <button type="button" class="btn btn-secondary btn-small" id="cart-close-btn">Cerrar</button>
+    </div>
+    <div class="cart-body">
+      <p class="alert alert-info" id="cart-storage-warning" hidden>
+        El almacenamiento local (localStorage) no está disponible; el carrito funcionará únicamente durante esta sesión.
+      </p>
+      <p id="cart-empty">Su carrito está vacío. Agregue libros o artículos desde el catálogo.</p>
+      <ul class="cart-items" id="cart-items"></ul>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total estimado:</span>
+        <span id="cart-total">$0</span>
+      </div>
+      <button type="button" class="btn btn-secondary" id="cart-clear-btn">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>Librería Luz</h2>
+        <p>Ciudad: [PENDIENTE: ciudad]<br>Dominio: [PENDIENTE: dominio]<br>WhatsApp: [PENDIENTE: número de WhatsApp]</p>
+      </div>
+      <div>
+        <h2>Navegación</h2>
+        <ul class="footer-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Información legal y pruebas</h2>
+        <ul class="footer-links">
+          <li><a href="politica-datos.html">Política de tratamiento de datos</a></li>
+          <li><a href="404.html">Vista de error 404</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-note">
+      Proyecto formativo SENA — Evidencia GA10-220501097-AA7-EV01. Datos de catálogo ficticios para demostración.
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/catalogo.js"></script>
+</body>
+</html>

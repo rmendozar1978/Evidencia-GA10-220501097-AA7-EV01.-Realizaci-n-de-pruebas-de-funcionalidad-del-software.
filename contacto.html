@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto | Librería Luz</title>
+  <meta name="description" content="Formulario de contacto con validación en cliente y enlace de WhatsApp de Librería Luz.">
+  <meta property="og:title" content="Contacto | Librería Luz">
+  <meta property="og:description" content="Canales de contacto y formulario validado en navegador para Librería Luz.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="demo-banner" role="note">
+    Aviso importante: en hosting estático (como GitHub Pages), este formulario valida los datos localmente y NO envía correos electrónicos reales.
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">
+        <img src="assets/img/logo-libreria-luz.svg" alt="Librería Luz, inicio">
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-cart" id="cart-open-btn" aria-controls="cart-drawer">
+          Carrito <span class="cart-badge" data-cart-count>0</span>
+        </button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+          Menú
+        </button>
+      </div>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+          <li><a href="politica-datos.html">Tratamiento de datos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container">
+    <section class="prose-card">
+      <h1>Contacto</h1>
+      <p>
+        Complete el siguiente formulario para validar una solicitud de prueba o comuníquese directamente mediante WhatsApp.
+      </p>
+
+      <div class="alert alert-info" role="note">
+        <strong>Limitación de hosting estático:</strong> Al desplegar en GitHub Pages o en un servidor sin lenguaje de servidor, el formulario no transmite correos electrónicos. Si utiliza hosting tradicional con soporte PHP, puede conectar la alternativa documentada en <code>php/contacto.php</code>.
+      </div>
+
+      <div id="contacto-estado" class="alert" role="status" aria-live="polite" hidden></div>
+
+      <form id="form-contacto" novalidate>
+        <div class="field-group">
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" name="nombre" required autocomplete="name" aria-describedby="error-nombre">
+          <p class="field-error" id="error-nombre" role="alert" hidden></p>
+        </div>
+
+        <div class="field-group">
+          <label for="correo">Correo electrónico</label>
+          <input type="email" id="correo" name="correo" required autocomplete="email" aria-describedby="error-correo">
+          <p class="field-error" id="error-correo" role="alert" hidden></p>
+        </div>
+
+        <div class="field-group">
+          <label for="asunto">Asunto</label>
+          <input type="text" id="asunto" name="asunto" required aria-describedby="error-asunto">
+          <p class="field-error" id="error-asunto" role="alert" hidden></p>
+        </div>
+
+        <div class="field-group">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="5" required aria-describedby="error-mensaje"></textarea>
+          <p class="field-error" id="error-mensaje" role="alert" hidden></p>
+        </div>
+
+        <div class="field-group">
+          <div class="checkbox-row">
+            <input type="checkbox" id="acepta-politica" name="acepta_politica" aria-describedby="error-politica">
+            <label for="acepta-politica">
+              Autorizo el tratamiento de mis datos conforme a la <a href="politica-datos.html">Política de tratamiento de datos</a>.
+            </label>
+          </div>
+          <p class="field-error" id="error-politica" role="alert" hidden></p>
+        </div>
+
+        <div class="hero-actions">
+          <button type="submit" class="btn btn-primary">Validar y enviar consulta</button>
+          <a class="btn btn-secondary" href="https://wa.me/PENDIENTE-NUMERO-WHATSAPP" target="_blank" rel="noopener noreferrer">
+            Escribir por WhatsApp ([PENDIENTE: número de WhatsApp])
+          </a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <a class="whatsapp-float" href="https://wa.me/PENDIENTE-NUMERO-WHATSAPP" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp (configurar número pendiente)">
+    WhatsApp
+  </a>
+
+  <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="cart-header">
+      <h2 id="cart-title">Carrito de compras</h2>
+      <button type="button" class="btn btn-secondary btn-small" id="cart-close-btn">Cerrar</button>
+    </div>
+    <div class="cart-body">
+      <p class="alert alert-info" id="cart-storage-warning" hidden>
+        El almacenamiento local (localStorage) no está disponible; el carrito funcionará únicamente durante esta sesión.
+      </p>
+      <p id="cart-empty">Su carrito está vacío. Agregue libros o artículos desde el catálogo.</p>
+      <ul class="cart-items" id="cart-items"></ul>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total estimado:</span>
+        <span id="cart-total">$0</span>
+      </div>
+      <button type="button" class="btn btn-secondary" id="cart-clear-btn">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>Librería Luz</h2>
+        <p>Ciudad: [PENDIENTE: ciudad]<br>Dominio: [PENDIENTE: dominio]<br>WhatsApp: [PENDIENTE: número de WhatsApp]</p>
+      </div>
+      <div>
+        <h2>Navegación</h2>
+        <ul class="footer-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Información legal y pruebas</h2>
+        <ul class="footer-links">
+          <li><a href="politica-datos.html">Política de tratamiento de datos</a></li>
+          <li><a href="404.html">Vista de error 404</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-note">
+      Proyecto formativo SENA — Evidencia GA10-220501097-AA7-EV01. Datos de catálogo ficticios para demostración.
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/contacto.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de tratamiento de datos | Librería Luz</title>
+  <meta name="description" content="Texto base de política de tratamiento de datos personales para validación conforme a la Ley 1581 de 2012 en Colombia.">
+  <meta property="og:title" content="Política de tratamiento de datos | Librería Luz">
+  <meta property="og:description" content="Lineamientos básicos de tratamiento de datos personales (requiere validación legal conforme a la Ley 1581 de 2012).">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="demo-banner" role="note">
+    Documento modelo académico: debe ser validado jurídicamente conforme a la Ley 1581 de 2012 antes de uso comercial real.
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">
+        <img src="assets/img/logo-libreria-luz.svg" alt="Librería Luz, inicio">
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-cart" id="cart-open-btn" aria-controls="cart-drawer">
+          Carrito <span class="cart-badge" data-cart-count>0</span>
+        </button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+          Menú
+        </button>
+      </div>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="politica-datos.html" aria-current="page">Tratamiento de datos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container">
+    <article class="prose-card">
+      <h1>Política de tratamiento de datos personales</h1>
+
+      <div class="alert alert-info" role="note">
+        <strong>Nota de cumplimiento normativo:</strong> Este texto tiene carácter exclusivamente ilustrativo para el entorno de pruebas. Antes de recolectar datos personales reales en Colombia, debe revisarse y validarse conforme a la <strong>Ley Estatutaria 1581 de 2012</strong>, el <strong>Decreto Único Reglamentario 1074 de 2015</strong> y las directrices de la Superintendencia de Industria y Comercio (SIC).
+      </div>
+
+      <h2>1. Responsable del tratamiento</h2>
+      <p>
+        <strong>Librería Luz</strong>, con domicilio en <strong>[PENDIENTE: ciudad]</strong> y sitio web <strong>[PENDIENTE: dominio]</strong>, presenta este texto base para informar las finalidades aplicables cuando el portal entre en operación comercial.
+      </p>
+
+      <h2>2. Finalidad de la recolección</h2>
+      <p>
+        Los datos suministrados voluntariamente en formularios de contacto o canales de mensajería se utilizarían exclusivamente para atender consultas sobre disponibilidad de libros, artículos de papelería y solicitudes de información del titular. En la versión estática actual de demostración, el sitio no almacena ni transmite datos personales a bases de datos remotas; el carrito de compras guarda únicamente los identificadores de productos en el almacenamiento local del navegador (<code>localStorage</code>).
+      </p>
+
+      <h2>3. Derechos del titular</h2>
+      <ul>
+        <li>Conocer, actualizar y rectificar sus datos personales frente al responsable del tratamiento.</li>
+        <li>Solicitar prueba de la autorización otorgada para el tratamiento.</li>
+        <li>Ser informado respecto del uso dado a sus datos personales.</li>
+        <li>Revocar la autorización y solicitar la supresión del dato cuando no exista deber legal o contractual que lo impida.</li>
+        <li>Presentar quejas ante la Superintendencia de Industria y Comercio (SIC) por presuntas infracciones a la normativa vigente.</li>
+      </ul>
+
+      <h2>4. Canales de atención</h2>
+      <p>
+        Para consultas relacionadas con esta política modelo, diríjase a la sección de <a href="contacto.html">Contacto</a>.
+      </p>
+    </article>
+  </main>
+
+  <a class="whatsapp-float" href="https://wa.me/PENDIENTE-NUMERO-WHATSAPP" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp (configurar número pendiente)">
+    WhatsApp
+  </a>
+
+  <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="cart-header">
+      <h2 id="cart-title">Carrito de compras</h2>
+      <button type="button" class="btn btn-secondary btn-small" id="cart-close-btn">Cerrar</button>
+    </div>
+    <div class="cart-body">
+      <p class="alert alert-info" id="cart-storage-warning" hidden>
+        El almacenamiento local (localStorage) no está disponible; el carrito funcionará únicamente durante esta sesión.
+      </p>
+      <p id="cart-empty">Su carrito está vacío. Agregue libros o artículos desde el catálogo.</p>
+      <ul class="cart-items" id="cart-items"></ul>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total estimado:</span>
+        <span id="cart-total">$0</span>
+      </div>
+      <button type="button" class="btn btn-secondary" id="cart-clear-btn">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>Librería Luz</h2>
+        <p>Ciudad: [PENDIENTE: ciudad]<br>Dominio: [PENDIENTE: dominio]<br>WhatsApp: [PENDIENTE: número de WhatsApp]</p>
+      </div>
+      <div>
+        <h2>Navegación</h2>
+        <ul class="footer-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Información legal y pruebas</h2>
+        <ul class="footer-links">
+          <li><a href="politica-datos.html">Política de tratamiento de datos</a></li>
+          <li><a href="404.html">Vista de error 404</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-note">
+      Proyecto formativo SENA — Evidencia GA10-220501097-AA7-EV01. Datos de catálogo ficticios para demostración.
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Archivo robots.txt para Librería Luz
+# Reemplace [PENDIENTE: dominio] en la línea Sitemap antes de publicar en producción.
+
+User-agent: *
+Allow: /
+Disallow: /php/
+
+Sitemap: https://[PENDIENTE: dominio]/sitemap.xml

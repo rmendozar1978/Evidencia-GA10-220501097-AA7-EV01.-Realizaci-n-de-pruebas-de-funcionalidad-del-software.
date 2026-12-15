@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nosotros | Librería Luz</title>
+  <meta name="description" content="Conozca la historia, propósito y enfoque de Librería Luz en la difusión de lectura y útiles escolares.">
+  <meta property="og:title" content="Nosotros | Librería Luz">
+  <meta property="og:description" content="Información institucional de demostración de Librería Luz.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="demo-banner" role="note">
+    Sitio de demostración académica: la información institucional de Librería Luz es un caso de estudio.
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">
+        <img src="assets/img/logo-libreria-luz.svg" alt="Librería Luz, inicio">
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-cart" id="cart-open-btn" aria-controls="cart-drawer">
+          Carrito <span class="cart-badge" data-cart-count>0</span>
+        </button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+          Menú
+        </button>
+      </div>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="nosotros.html" aria-current="page">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="politica-datos.html">Tratamiento de datos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container">
+    <article class="prose-card">
+      <h1>Sobre Librería Luz</h1>
+      <p>
+        <strong>Librería Luz</strong> es un negocio modelo dedicado a la comercialización de libros de ficción, textos técnicos y de estudio, literatura infantil y artículos de papelería en <strong>[PENDIENTE: ciudad]</strong>.
+      </p>
+
+      <h2>Propósito del caso de estudio</h2>
+      <p>
+        En el marco de la evidencia formativa <strong>GA10-220501097-AA7-EV01</strong> del SENA, este portal web sirve como producto de prueba para ejecutar un proceso completo de publicación en línea (hosting tradicional y GitHub Pages), configuración de dominio y verificación funcional integral.
+      </p>
+
+      <h2>Principios de servicio</h2>
+      <ul>
+        <li>Selección cuidada de textos de estudio y lectura recreativa con catálogo transparente.</li>
+        <li>Diseño web accesible, legible en dispositivos móviles y navegadores de escritorio.</li>
+        <li>Atención cercana mediante canales digitales verificados y manejo responsable de datos personales.</li>
+      </ul>
+
+      <p>
+        <a class="btn btn-primary" href="catalogo.html">Ir al catálogo</a>
+        <a class="btn btn-secondary" href="contacto.html">Ir a contacto</a>
+      </p>
+    </article>
+  </main>
+
+  <a class="whatsapp-float" href="https://wa.me/PENDIENTE-NUMERO-WHATSAPP" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp (configurar número pendiente)">
+    WhatsApp
+  </a>
+
+  <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="cart-header">
+      <h2 id="cart-title">Carrito de compras</h2>
+      <button type="button" class="btn btn-secondary btn-small" id="cart-close-btn">Cerrar</button>
+    </div>
+    <div class="cart-body">
+      <p class="alert alert-info" id="cart-storage-warning" hidden>
+        El almacenamiento local (localStorage) no está disponible; el carrito funcionará únicamente durante esta sesión.
+      </p>
+      <p id="cart-empty">Su carrito está vacío. Agregue libros o artículos desde el catálogo.</p>
+      <ul class="cart-items" id="cart-items"></ul>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total estimado:</span>
+        <span id="cart-total">$0</span>
+      </div>
+      <button type="button" class="btn btn-secondary" id="cart-clear-btn">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>Librería Luz</h2>
+        <p>Ciudad: [PENDIENTE: ciudad]<br>Dominio: [PENDIENTE: dominio]<br>WhatsApp: [PENDIENTE: número de WhatsApp]</p>
+      </div>
+      <div>
+        <h2>Navegación</h2>
+        <ul class="footer-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalogo.html">Catálogo</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Información legal y pruebas</h2>
+        <ul class="footer-links">
+          <li><a href="politica-datos.html">Política de tratamiento de datos</a></li>
+          <li><a href="404.html">Vista de error 404</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-note">
+      Proyecto formativo SENA — Evidencia GA10-220501097-AA7-EV01. Datos de catálogo ficticios para demostración.
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
